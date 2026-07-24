@@ -31,11 +31,18 @@ function buildMcpServer(): McpServer {
         try {
           const result = await tool.handler(args ?? {});
           return {
-            content: [{ type: "text", text: JSON.stringify(result, null, 2) }],
+            content: [
+              { type: "text" as const, text: JSON.stringify(result, null, 2) },
+            ],
           };
         } catch (err: any) {
           return {
-            content: [{ type: "text", text: JSON.stringify({ error: err.message ?? String(err) }, null, 2) }],
+            content: [
+              {
+                type: "text" as const,
+                text: JSON.stringify({ error: err.message ?? String(err) }, null, 2),
+              },
+            ],
             isError: true,
           };
         }
