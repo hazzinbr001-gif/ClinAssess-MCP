@@ -1,0 +1,27 @@
+# fly.toml for clinassess-mcp -- remote MCP server exposing ClinAssess data
+# Deploy alongside the existing clinicall-assessment-backend app.
+
+app = 'clinassess-mcp'
+primary_region = 'jnb'
+
+[build]
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = true
+  auto_start_machines = true
+  min_machines_running = 1
+  processes = ['app']
+
+  [[http_service.checks]]
+    interval = '15s'
+    timeout = '10s'
+    grace_period = '10s'
+    method = 'GET'
+    path = '/healthz'
+
+[[vm]]
+  memory = '512mb'
+  cpu_kind = 'shared'
+  cpus = 1
