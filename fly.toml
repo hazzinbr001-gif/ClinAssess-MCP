@@ -1,5 +1,7 @@
-# fly.toml for clinassess-mcp -- remote MCP server exposing ClinAssess data
-# Deploy alongside the existing clinicall-assessment-backend app.
+# fly.toml app configuration file generated for clinassess-mcp on 2026-07-24T14:14:42Z
+#
+# See https://fly.io/docs/reference/configuration/ for information about how to use this file.
+#
 
 app = 'clinassess-mcp'
 primary_region = 'jnb'
@@ -9,7 +11,7 @@ primary_region = 'jnb'
 [http_service]
   internal_port = 8080
   force_https = true
-  auto_stop_machines = true
+  auto_stop_machines = 'stop'
   auto_start_machines = true
   min_machines_running = 1
   processes = ['app']
@@ -25,3 +27,4 @@ primary_region = 'jnb'
   memory = '512mb'
   cpu_kind = 'shared'
   cpus = 1
+  memory_mb = 512
